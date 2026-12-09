@@ -1101,6 +1101,7 @@
       <div class="stat-badge stat-name" id="hud-student-wrap" style="display:none;">👤 <span id="hud-student-name"></span></div>
       <div class="stat-badge stat-score">💎 النقاط: <span id="hud-score">0</span> / 51</div>
       <div class="stat-badge stat-stars">⭐ النجوم: <span id="hud-stars">0</span></div>
+      <button class="nav-pill" id="voice-toggle-btn" onclick="toggleVoice()" aria-pressed="false" title="تفعيل أو إيقاف الصوت">🔇 الصوت</button>
       <button class="nav-pill" onclick="shareLesson()" title="مشاركة الدرس">🔗 مشاركة</button>
     </div>
   </div>
@@ -1427,6 +1428,7 @@
   // 1. SPEECH & HIGHLIGHT HELPERS
   // ==========================================
   function speak(text) {
+    if (!state.voiceEnabled) return;
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
@@ -1434,6 +1436,20 @@
       utter.rate = 0.92;
       window.speechSynthesis.speak(utter);
     }
+  }
+
+  function toggleVoice() {
+    state.voiceEnabled = !state.voiceEnabled;
+    if (!state.voiceEnabled && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    const btn = document.getElementById('voice-toggle-btn');
+    if (btn) {
+      btn.textContent = state.voiceEnabled ? '🔊 الصوت' : '🔇 الصوت';
+      btn.classList.toggle('active', state.voiceEnabled);
+      btn.setAttribute('aria-pressed', String(state.voiceEnabled));
+    }
+    showToast(state.voiceEnabled ? '🔊 تم تفعيل الصوت' : '🔇 تم إيقاف الصوت');
   }
 
   function checkWarmup(isCorrect, btnEl) {
@@ -1699,6 +1715,7 @@
   // ==========================================
   const state = {
     studentName: '',
+    voiceEnabled: false,
     act1: { index: 0, score: 0, answered: new Array(act1Data.length).fill(false) },
     act2: { index: 0, score: 0, answered: new Array(act2Data.length).fill(false) },
     act3: { index: 0, score: 0, answered: new Array(act3Data.length).fill(false) },
