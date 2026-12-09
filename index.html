@@ -998,6 +998,159 @@
       display: block;
     }
 
+    /* Picture Vocabulary Category */
+    .pic-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pic-filter-btn {
+      border: 2px solid var(--blue-soft);
+      background: var(--white);
+      color: var(--slate-700);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pic-filter-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-main);
+      color: var(--blue-main);
+    }
+
+    .pic-filter-btn.active {
+      background: var(--blue-main);
+      border-color: var(--blue-main);
+      color: var(--white);
+    }
+
+    .pic-vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      max-width: 1020px;
+      margin: 0 auto 30px;
+    }
+
+    .pic-vocab-card {
+      background: var(--white);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .pic-vocab-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-main);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pic-vocab-card.type-a { border-top: 5px solid var(--blue-main); }
+    .pic-vocab-card.type-an { border-top: 5px solid var(--yellow-main); }
+    .pic-vocab-card.type-the { border-top: 5px solid var(--green-main); }
+    .pic-vocab-card.is-hidden-article { border-top: 5px solid #cbd5e1; }
+
+    .pic-blank {
+      display: inline-block;
+      min-width: 34px;
+      height: 1.1em;
+      border-bottom: 3px dashed #94a3b8;
+      vertical-align: baseline;
+      margin-right: 4px;
+    }
+
+    .pic-toggle-btn {
+      border: 2px solid var(--yellow-main);
+      background: var(--yellow-bg);
+      color: var(--yellow-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pic-toggle-btn:hover {
+      transform: translateY(-2px);
+      background: #fef08a;
+    }
+
+    .pic-vocab-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pic-vocab-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pic-vocab-word {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .pic-vocab-ar {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .pic-vocab-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--yellow-dark);
+      background: var(--yellow-bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pic-vocab-speak {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
     /* Section Summary Box */
     .mini-summary {
       text-align: center;
@@ -1091,6 +1244,7 @@
     <nav class="nav-pills" aria-label="أقسام الدرس">
       <button class="nav-pill active" data-target="welcome" onclick="goToScreen('welcome')">🏠 البداية</button>
       <button class="nav-pill" data-target="lesson" onclick="goToScreen('lesson')">📚 الشرح</button>
+      <button class="nav-pill" data-target="pictures" onclick="goToScreen('pictures')">🖼️ صور وكلمات</button>
       <button class="nav-pill" data-target="act1" onclick="goToScreen('act1')">🎯 النشاط 1</button>
       <button class="nav-pill" data-target="act2" onclick="goToScreen('act2')">🔍 النشاط 2</button>
       <button class="nav-pill" data-target="act3" onclick="goToScreen('act3')">🖼️ النشاط 3</button>
@@ -1350,6 +1504,31 @@
     <div style="text-align: center;">
       <button class="btn-primary btn-green" onclick="goToScreen('act1')">
         فهمت القواعد! لنبدأ النشاط الأول 🎯
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2B: PICTURE VOCABULARY CATEGORY -->
+  <section id="screen-pictures" class="screen">
+    <div class="section-header">
+      <span class="section-tag">قسم الصور • مفردات بسيطة مع الأدوات</span>
+      <h2 class="section-title">صور وكلمات (<span class="en">Pictures &amp; Words</span>) 🖼️</h2>
+      <p class="section-desc">اضغط على أي صورة لسماع نطق الكلمة مع الأداة الصحيحة (<span class="en">A / An / The</span>) 🔊</p>
+    </div>
+
+    <div class="pic-filter-bar" id="pic-filter-bar">
+      <button class="pic-filter-btn active" onclick="renderPictures('all', this)">الكل (24)</button>
+      <button class="pic-filter-btn" onclick="renderPictures('a', this)"><span class="en">A</span> (11)</button>
+      <button class="pic-filter-btn" onclick="renderPictures('an', this)"><span class="en">An</span> (8)</button>
+      <button class="pic-filter-btn" onclick="renderPictures('the', this)"><span class="en">The</span> (5)</button>
+      <button class="pic-toggle-btn" id="pic-toggle-btn" onclick="togglePicArticles()">👁️ إظهار الأدوات</button>
+    </div>
+
+    <div class="pic-vocab-grid" id="pic-vocab-grid"></div>
+
+    <div style="text-align: center;">
+      <button class="btn-primary btn-green" onclick="goToScreen('act1')">
+        جاهز للتحدي! ابدأ النشاط الأول 🎯
       </button>
     </div>
   </section>
@@ -2251,7 +2430,170 @@
     });
   }
 
+  // ==========================================
+  // 10. PICTURE VOCABULARY CATEGORY
+  // ==========================================
+  const pictureWordsData = [
+    {
+      article: 'an', word: 'apple', ar: 'تفاحة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fef2f2"/><path d="M120 48 C122 30 132 24 140 24" stroke="#78350f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M124 38 Q148 22 156 42 Q138 50 124 38 Z" fill="#22c55e"/><path d="M120 56 C92 48 66 72 70 108 C74 142 98 156 116 150 C119 149 121 149 124 150 C142 156 166 142 170 108 C174 72 148 48 120 56 Z" fill="#ef4444"/><ellipse cx="96" cy="86" rx="8" ry="16" transform="rotate(-20 96 86)" fill="#fca5a5" opacity="0.65"/></svg>`
+    },
+    {
+      article: 'a', word: 'family', ar: 'عائلة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#e0f2fe"/><rect y="136" width="240" height="44" fill="#86efac"/><circle cx="72" cy="70" r="16" fill="#fed7aa"/><rect x="54" y="88" width="36" height="52" rx="10" fill="#2563eb"/><circle cx="168" cy="72" r="15" fill="#fed7aa"/><path d="M150 90 L186 90 L192 140 L144 140 Z" fill="#ec4899"/><circle cx="120" cy="94" r="12" fill="#fed7aa"/><rect x="108" y="108" width="24" height="32" rx="8" fill="#f59e0b"/></svg>`
+    },
+    {
+      article: 'a', word: 'tree', ar: 'شجرة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#ecfdf5"/><rect y="142" width="240" height="38" fill="#86efac"/><rect x="106" y="96" width="28" height="52" rx="4" fill="#92400e"/><circle cx="120" cy="64" r="36" fill="#16a34a"/><circle cx="92" cy="82" r="28" fill="#22c55e"/><circle cx="148" cy="82" r="28" fill="#22c55e"/><circle cx="105" cy="68" r="5" fill="#ef4444"/><circle cx="138" cy="78" r="5" fill="#ef4444"/></svg>`
+    },
+    {
+      article: 'the', word: 'sun', ar: 'الشمس',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#eff6ff"/><g stroke="#f59e0b" stroke-width="6" stroke-linecap="round"><line x1="120" y1="22" x2="120" y2="38"/><line x1="120" y1="142" x2="120" y2="158"/><line x1="52" y1="90" x2="68" y2="90"/><line x1="172" y1="90" x2="188" y2="90"/><line x1="72" y1="42" x2="84" y2="54"/><line x1="156" y1="126" x2="168" y2="138"/><line x1="168" y1="42" x2="156" y2="54"/><line x1="84" y1="126" x2="72" y2="138"/></g><circle cx="120" cy="90" r="36" fill="#facc15" stroke="#f59e0b" stroke-width="4"/></svg>`
+    },
+    {
+      article: 'a', word: 'cup of tea', ar: 'كوب شاي',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fefce8"/><path d="M98 46 Q92 34 102 24" stroke="#cbd5e1" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M122 44 Q116 32 126 22" stroke="#cbd5e1" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M144 46 Q138 34 148 24" stroke="#cbd5e1" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M76 64 H158 L148 126 C146 136 88 136 86 126 Z" fill="#ffffff" stroke="#0284c7" stroke-width="4"/><path d="M156 76 C178 76 178 110 153 110" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><ellipse cx="117" cy="68" rx="36" ry="7" fill="#b45309"/><ellipse cx="117" cy="140" rx="58" ry="10" fill="#bae6fd"/></svg>`
+    },
+    {
+      article: 'an', word: 'umbrella', ar: 'مظلة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#f0f9ff"/><line x1="120" y1="32" x2="120" y2="138" stroke="#475569" stroke-width="5" stroke-linecap="round"/><path d="M120 138 C120 152 138 152 138 140" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M48 92 C48 46 192 46 192 92 Q168 80 144 92 Q120 80 96 92 Q72 80 48 92 Z" fill="#ec4899" stroke="#db2777" stroke-width="3"/><path d="M96 92 C96 54 144 54 144 92" fill="#f472b6"/></svg>`
+    },
+    {
+      article: 'an', word: 'orange', ar: 'برتقالة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fff7ed"/><path d="M122 44 Q146 26 154 46 Q136 56 122 44 Z" fill="#22c55e"/><circle cx="120" cy="100" r="46" fill="#fb923c" stroke="#ea580c" stroke-width="3"/><circle cx="102" cy="84" r="6" fill="#fed7aa" opacity="0.7"/><circle cx="136" cy="112" r="2" fill="#c2410c"/><circle cx="108" cy="118" r="2" fill="#c2410c"/><circle cx="140" cy="86" r="2" fill="#c2410c"/></svg>`
+    },
+    {
+      article: 'an', word: 'hour', ar: 'ساعة زمنية', note: 'حرف h صامت (/aʊər/)',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fefce8"/><circle cx="120" cy="90" r="52" fill="#ffffff" stroke="#eab308" stroke-width="6"/><circle cx="120" cy="90" r="4" fill="#0f172a"/><line x1="120" y1="90" x2="120" y2="54" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><line x1="120" y1="90" x2="146" y2="90" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><text x="120" y="164" fill="#a16207" font-size="15" font-family="Nunito" font-weight="900" text-anchor="middle">60 MIN</text></svg>`
+    },
+    {
+      article: 'a', word: 'watch', ar: 'ساعة يد',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f5f9"/><rect x="102" y="18" width="36" height="144" rx="8" fill="#334155"/><circle cx="120" cy="90" r="36" fill="#ffffff" stroke="#0284c7" stroke-width="5"/><line x1="120" y1="90" x2="120" y2="66" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><line x1="120" y1="90" x2="138" y2="98" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="90" r="3.5" fill="#0f172a"/></svg>`
+    },
+    {
+      article: 'a', word: 'ball', ar: 'كرة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#dcfce7"/><circle cx="120" cy="90" r="48" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><polygon points="120,66 138,79 131,100 109,100 102,79" fill="#0f172a"/><line x1="120" y1="42" x2="120" y2="66" stroke="#0f172a" stroke-width="3"/><line x1="164" y1="74" x2="138" y2="79" stroke="#0f172a" stroke-width="3"/><line x1="76" y1="74" x2="102" y2="79" stroke="#0f172a" stroke-width="3"/><line x1="148" y1="128" x2="131" y2="100" stroke="#0f172a" stroke-width="3"/><line x1="92" y1="128" x2="109" y2="100" stroke="#0f172a" stroke-width="3"/></svg>`
+    },
+    {
+      article: 'a', word: 'university', ar: 'جامعة', note: 'حرف u يُنطق /juː/',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#eff6ff"/><rect y="142" width="240" height="38" fill="#cbd5e1"/><polygon points="50,74 120,38 190,74" fill="#1d4ed8"/><rect x="62" y="74" width="116" height="68" fill="#dbeafe" stroke="#1e40af" stroke-width="3"/><rect x="76" y="84" width="14" height="58" fill="#ffffff"/><rect x="113" y="84" width="14" height="58" fill="#ffffff"/><rect x="150" y="84" width="14" height="58" fill="#ffffff"/><rect x="108" y="112" width="24" height="30" fill="#1e3a8a"/></svg>`
+    },
+    {
+      article: 'a', word: 'book', ar: 'كتاب',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fef3c7"/><rect x="64" y="34" width="112" height="114" rx="10" fill="#0284c7"/><rect x="74" y="34" width="12" height="114" fill="#0369a1"/><rect x="96" y="54" width="64" height="14" rx="4" fill="#ffffff"/><rect x="96" y="76" width="48" height="8" rx="4" fill="#bae6fd"/></svg>`
+    },
+    {
+      article: 'a', word: 'cat', ar: 'قطة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fff7ed"/><polygon points="78,74 88,40 108,64" fill="#fb923c"/><polygon points="162,74 152,40 132,64" fill="#fb923c"/><circle cx="120" cy="96" r="42" fill="#fb923c"/><circle cx="104" cy="90" r="5" fill="#0f172a"/><circle cx="136" cy="90" r="5" fill="#0f172a"/><polygon points="114,102 126,102 120,110" fill="#ec4899"/><line x1="66" y1="100" x2="92" y2="104" stroke="#7c2d12" stroke-width="2.5"/><line x1="174" y1="100" x2="148" y2="104" stroke="#7c2d12" stroke-width="2.5"/></svg>`
+    },
+    {
+      article: 'a', word: 'dog', ar: 'كلب',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fefce8"/><ellipse cx="76" cy="96" rx="16" ry="30" fill="#92400e"/><ellipse cx="164" cy="96" rx="16" ry="30" fill="#92400e"/><circle cx="120" cy="94" r="40" fill="#d97706"/><ellipse cx="120" cy="110" rx="22" ry="16" fill="#fef3c7"/><circle cx="106" cy="86" r="5" fill="#0f172a"/><circle cx="134" cy="86" r="5" fill="#0f172a"/><ellipse cx="120" cy="102" rx="8" ry="5" fill="#0f172a"/></svg>`
+    },
+    {
+      article: 'a', word: 'house', ar: 'بيت',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#e0f2fe"/><rect y="140" width="240" height="40" fill="#86efac"/><polygon points="58,86 120,36 182,86" fill="#ef4444"/><rect x="70" y="86" width="100" height="58" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><rect x="108" y="106" width="24" height="38" fill="#92400e"/><rect x="80" y="98" width="18" height="18" fill="#38bdf8"/><rect x="142" y="98" width="18" height="18" fill="#38bdf8"/></svg>`
+    },
+    {
+      article: 'a', word: 'car', ar: 'سيارة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#f0f9ff"/><rect y="132" width="240" height="48" fill="#94a3b8"/><path d="M64 100 L82 66 H154 L176 100 Z" fill="#38bdf8"/><rect x="46" y="96" width="148" height="34" rx="10" fill="#0284c7"/><circle cx="82" cy="132" r="16" fill="#0f172a"/><circle cx="82" cy="132" r="7" fill="#cbd5e1"/><circle cx="158" cy="132" r="16" fill="#0f172a"/><circle cx="158" cy="132" r="7" fill="#cbd5e1"/></svg>`
+    },
+    {
+      article: 'an', word: 'egg', ar: 'بيضة',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fefce8"/><ellipse cx="120" cy="94" rx="38" ry="50" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><ellipse cx="106" cy="74" rx="8" ry="14" transform="rotate(-15 106 74)" fill="#ffffff" opacity="0.8"/></svg>`
+    },
+    {
+      article: 'an', word: 'elephant', ar: 'فيل',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f5f9"/><ellipse cx="74" cy="90" rx="24" ry="34" fill="#94a3b8"/><ellipse cx="166" cy="90" rx="24" ry="34" fill="#94a3b8"/><circle cx="120" cy="88" r="38" fill="#64748b"/><path d="M114 102 Q114 146 138 140" fill="none" stroke="#64748b" stroke-width="14" stroke-linecap="round"/><circle cx="106" cy="80" r="4.5" fill="#0f172a"/><circle cx="134" cy="80" r="4.5" fill="#0f172a"/></svg>`
+    },
+    {
+      article: 'an', word: 'eye', ar: 'عين',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#eff6ff"/><path d="M44 90 Q120 32 196 90 Q120 148 44 90 Z" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><circle cx="120" cy="90" r="24" fill="#0284c7"/><circle cx="120" cy="90" r="11" fill="#0f172a"/><circle cx="128" cy="82" r="4" fill="#ffffff"/></svg>`
+    },
+    {
+      article: 'an', word: 'ice cream', ar: 'آيس كريم',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#fdf2f8"/><polygon points="94,94 146,94 120,158" fill="#f59e0b"/><circle cx="120" cy="76" r="26" fill="#f472b6"/><circle cx="106" cy="86" r="18" fill="#fb7185"/><circle cx="134" cy="86" r="18" fill="#38bdf8"/><circle cx="120" cy="48" r="7" fill="#ef4444"/></svg>`
+    },
+    {
+      article: 'the', word: 'moon', ar: 'القمر',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#0f172a"/><circle cx="62" cy="48" r="3" fill="#fde047"/><circle cx="182" cy="44" r="3.5" fill="#fde047"/><circle cx="172" cy="134" r="2.5" fill="#fde047"/><circle cx="56" cy="126" r="2.5" fill="#fde047"/><path d="M138 42 A46 46 0 1 0 138 138 A36 36 0 1 1 138 42 Z" fill="#facc15"/></svg>`
+    },
+    {
+      article: 'the', word: 'sky', ar: 'السماء',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#38bdf8"/><circle cx="186" cy="46" r="20" fill="#fde047"/><circle cx="84" cy="86" r="22" fill="#ffffff"/><circle cx="110" cy="80" r="26" fill="#ffffff"/><circle cx="136" cy="88" r="20" fill="#ffffff"/><rect x="74" y="88" width="72" height="20" fill="#ffffff"/></svg>`
+    },
+    {
+      article: 'the', word: 'earth', ar: 'الأرض',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#0f172a"/><circle cx="120" cy="90" r="50" fill="#0284c7"/><path d="M92 60 Q114 54 122 76 Q106 94 90 82 Z" fill="#22c55e"/><path d="M134 86 Q158 84 156 112 Q132 126 124 104 Z" fill="#22c55e"/></svg>`
+    },
+    {
+      article: 'the', word: 'sea', ar: 'البحر',
+      svg: `<svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#bae6fd"/><circle cx="184" cy="46" r="18" fill="#fde047"/><path d="M0 104 Q40 88 80 104 T160 104 T240 104 L240 180 L0 180 Z" fill="#0284c7"/><path d="M0 130 Q40 118 80 130 T160 130 T240 130 L240 180 L0 180 Z" fill="#0369a1"/></svg>`
+    }
+  ];
+
+  let picArticlesHidden = true;
+  let currentPicFilter = 'all';
+  const revealedPicWords = new Set();
+
+  function togglePicArticles() {
+    picArticlesHidden = !picArticlesHidden;
+    revealedPicWords.clear();
+    const btn = document.getElementById('pic-toggle-btn');
+    if (btn) {
+      btn.textContent = picArticlesHidden ? '👁️ إظهار الأدوات' : '🙈 إخفاء الأدوات';
+    }
+    renderPictures(currentPicFilter);
+  }
+
+  function handlePicCardClick(word, phrase) {
+    if (picArticlesHidden && !revealedPicWords.has(word)) {
+      revealedPicWords.add(word);
+      renderPictures(currentPicFilter);
+    }
+    speak(phrase);
+  }
+
+  function renderPictures(filter = 'all', btnEl = null) {
+    currentPicFilter = filter;
+    if (btnEl) {
+      document.querySelectorAll('#pic-filter-bar .pic-filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+    const grid = document.getElementById('pic-vocab-grid');
+    if (!grid) return;
+
+    const items = filter === 'all'
+      ? pictureWordsData
+      : pictureWordsData.filter(item => item.article === filter);
+
+    const artLabels = { a: 'A', an: 'An', the: 'The' };
+    const hlClasses = { a: 'hl-a', an: 'hl-an', the: 'hl-the' };
+
+    grid.innerHTML = items.map(item => {
+      const label = artLabels[item.article];
+      const phrase = `${label} ${item.word}`;
+      const safePhrase = phrase.replace(/'/g, "\\'");
+      const safeWord = item.word.replace(/'/g, "\\'");
+      const isHidden = picArticlesHidden && !revealedPicWords.has(item.word);
+      const cardClass = isHidden ? 'is-hidden-article' : `type-${item.article}`;
+      const articleHtml = isHidden
+        ? `<span class="pic-blank" aria-label="blank"></span>`
+        : `<span class="${hlClasses[item.article]}">${label}</span> `;
+      return `
+        <div class="pic-vocab-card ${cardClass}" onclick="handlePicCardClick('${safeWord}', '${safePhrase}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePicCardClick('${safeWord}', '${safePhrase}');}">
+          <span class="pic-vocab-speak" aria-hidden="true">🔊</span>
+          <div class="pic-vocab-art">${item.svg}</div>
+          <div class="pic-vocab-word en">${articleHtml}${item.word}</div>
+          <div class="pic-vocab-ar">${item.ar}</div>
+          ${item.note && !isHidden ? `<div class="pic-vocab-note">${item.note}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
   // Initialize all activities on page load
+  renderPictures('all');
   renderAct1();
   renderAct2();
   renderAct3();
