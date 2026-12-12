@@ -1751,6 +1751,9 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
       utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const v = voices.find(x => /^en[-_]US/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang));
+      if (v) utter.voice = v;
       window.speechSynthesis.speak(utter);
     }
   }
@@ -2804,18 +2807,48 @@
       </div>`).join('');
   }
 
-  let convoTimer = null;
+  let convoRun = 0;
+  function getEnVoice() {
+    const v = window.speechSynthesis.getVoices();
+    return v.find(x => /^en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+  }
+
   function playConvo() {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) {
+      showToast('متصفحك لا يدعم النطق الصوتي، جرّب Chrome أو Edge 🔇');
+      return;
+    }
+    const synth = window.speechSynthesis;
     if (!state.voiceEnabled) toggleVoice();
-    window.speechSynthesis.cancel();
-    convoData.forEach(l => {
-      const u = new SpeechSynthesisUtterance(convoPlain(l[1]));
-      u.lang = 'en-US';
-      u.rate = 0.92;
-      u.pitch = l[0] === 'noor' ? 1.15 : 1.0;
-      window.speechSynthesis.speak(u);
-    });
+    const run = ++convoRun;
+    synth.cancel();
+
+    const start = () => {
+      const voice = getEnVoice();
+      if (!synth.getVoices().length) {
+        showToast('لا توجد أصوات مثبّتة على جهازك. على لينكس ثبّت speech-dispatcher و espeak-ng ثم أعد تشغيل المتصفح 🔇');
+        return;
+      }
+      let i = 0;
+      const next = () => {
+        if (run !== convoRun || i >= convoData.length) return;
+        const l = convoData[i++];
+        const u = new SpeechSynthesisUtterance(convoPlain(l[1]));
+        u.lang = 'en-US';
+        if (voice) u.voice = voice;
+        u.rate = 0.92;
+        u.pitch = l[0] === 'noor' ? 1.2 : 0.95;
+        u.onend = () => setTimeout(next, 250);
+        u.onerror = () => setTimeout(next, 250);
+        synth.speak(u);
+      };
+      next();
+    };
+    // Chrome drops speak() right after cancel(); voices may load late
+    setTimeout(() => {
+      if (synth.getVoices().length) start();
+      else { synth.onvoiceschanged = () => { synth.onvoiceschanged = null; start(); }; setTimeout(() => { if (run === convoRun && synth.onvoiceschanged) { synth.onvoiceschanged = null; start(); } }, 1500); }
+    }, 120);
   }
   renderConvo();
 </script>
