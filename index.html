@@ -1047,14 +1047,14 @@
       padding: 0;
       cursor: pointer;
       perspective: 1000px;
-      min-height: 255px;
+      min-height: 295px;
     }
 
     .pic-card-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 255px;
+      min-height: 295px;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
@@ -1138,6 +1138,52 @@
       border-bottom: 3px dashed #94a3b8;
       vertical-align: baseline;
       margin-right: 4px;
+    }
+
+    .pic-choices-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 6px;
+      width: 100%;
+    }
+
+    .pic-choice-btn {
+      flex: 1;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--slate-700);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pic-choice-btn:hover {
+      border-color: var(--blue-main);
+      background: var(--blue-bg);
+      color: var(--blue-main);
+    }
+
+    .pic-choice-btn.is-wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #dc2626;
+      animation: shake 0.35s ease;
+    }
+
+    .pic-solved-badge {
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--green-main);
+      background: var(--green-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .pic-toggle-btn {
@@ -2599,14 +2645,31 @@
   let picArticlesHidden = true;
   let currentPicFilter = 'all';
   const flippedPicWords = new Set();
+  const solvedPicWords = new Set();
 
   function togglePicArticles() {
     picArticlesHidden = !picArticlesHidden;
+    if (picArticlesHidden) {
+      solvedPicWords.clear();
+    }
     const btn = document.getElementById('pic-toggle-btn');
     if (btn) {
       btn.textContent = picArticlesHidden ? '👁️ إظهار الأدوات' : '🙈 إخفاء الأدوات';
     }
     renderPictures(currentPicFilter);
+  }
+
+  function checkPicArticle(btnEl, word, chosen, correct) {
+    if (chosen === correct) {
+      solvedPicWords.add(word);
+      const artLabels = { a: 'A', an: 'An', the: 'The' };
+      speak(`${artLabels[correct]} ${word}`);
+      renderPictures(currentPicFilter);
+    } else {
+      btnEl.classList.remove('is-wrong');
+      void btnEl.offsetWidth;
+      btnEl.classList.add('is-wrong');
+    }
   }
 
   function handlePicCardClick(cardEl, word, example) {
@@ -2641,11 +2704,22 @@
       const safeWord = item.word.replace(/'/g, "\\'");
       const safeExample = item.example.replace(/'/g, "\\'");
       const isFlipped = flippedPicWords.has(item.word);
-      const frontClass = picArticlesHidden ? 'is-hidden-article' : `type-${item.article}`;
-      const articleHtml = picArticlesHidden
-        ? `<span class="pic-blank" aria-label="blank"></span>`
-        : `<span class="${hlClasses[item.article]}">${label}</span> `;
+      const isSolved = solvedPicWords.has(item.word);
+      const showFrontArticle = !picArticlesHidden || isSolved;
+      const frontClass = showFrontArticle ? `type-${item.article}` : 'is-hidden-article';
+      const articleHtml = showFrontArticle
+        ? `<span class="${hlClasses[item.article]}">${label}</span> `
+        : `<span class="pic-blank" aria-label="blank"></span>`;
       const highlightedExample = highlightArticles(item.example);
+      const frontFooterHtml = !picArticlesHidden
+        ? ''
+        : isSolved
+          ? `<div class="pic-solved-badge">✔ إجابة صحيحة!</div>`
+          : `<div class="pic-choices-row" onclick="event.stopPropagation()">
+               <button type="button" class="pic-choice-btn" onclick="checkPicArticle(this, '${safeWord}', 'a', '${item.article}')">A</button>
+               <button type="button" class="pic-choice-btn" onclick="checkPicArticle(this, '${safeWord}', 'an', '${item.article}')">An</button>
+               <button type="button" class="pic-choice-btn" onclick="checkPicArticle(this, '${safeWord}', 'the', '${item.article}')">The</button>
+             </div>`;
       return `
         <div class="pic-vocab-card ${isFlipped ? 'is-flipped' : ''}" onclick="handlePicCardClick(this, '${safeWord}', '${safeExample}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePicCardClick(this, '${safeWord}', '${safeExample}');}">
           <div class="pic-card-inner">
@@ -2653,6 +2727,7 @@
               <span class="pic-vocab-speak" aria-hidden="true" onclick="event.stopPropagation();speak('${safeWord}')">🔊</span>
               <div class="pic-vocab-art">${item.svg}</div>
               <div class="pic-vocab-word en">${articleHtml}${item.word}</div>
+              ${frontFooterHtml}
             </div>
             <div class="pic-card-back type-${item.article}">
               <div class="pic-vocab-word en"><span class="${hlClasses[item.article]}">${label}</span> ${item.word}</div>
