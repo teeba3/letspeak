@@ -1306,6 +1306,35 @@
       pointer-events: none;
       z-index: 999;
     }
+
+    /* ===== CONVERSATION SECTION ===== */
+    .convo-cast { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:22px; }
+    .cast-card { background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:14px 22px; text-align:center; min-width:170px; }
+    .cast-card svg { width:110px; height:110px; display:block; margin:0 auto 6px; }
+    .cast-card .cast-name { font-weight:900; font-size:1.2rem; }
+    .cast-card .cast-role { color:var(--slate-500); font-size:.9rem; font-weight:700; }
+    .convo-vocab { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:24px; }
+    .cv-card { background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); padding:10px; text-align:center; cursor:pointer; border-top:5px solid var(--yellow-main); }
+    .cv-card svg { width:100%; height:90px; display:block; }
+    .cv-card .cv-en { font-weight:900; font-size:1.05rem; }
+    .cv-card .cv-ar { color:var(--slate-500); font-weight:700; font-size:.9rem; }
+    .convo-box { background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:20px; max-width:820px; margin:0 auto 24px; }
+    .convo-scene { background:var(--blue-bg); border-radius:var(--radius-md); padding:6px; margin-bottom:16px; }
+    .convo-scene svg { width:100%; height:auto; display:block; }
+    .msg { display:flex; align-items:flex-end; gap:10px; margin:12px 0; direction:ltr; }
+    .msg.sara { flex-direction:row-reverse; }
+    .msg .avatar { flex:0 0 52px; }
+    .msg .avatar svg { width:52px; height:52px; display:block; }
+    .msg .bubble { max-width:78%; padding:10px 14px; border-radius:18px; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .msg.noor .bubble { background:var(--pink-bg); border-bottom-left-radius:4px; }
+    .msg.sara .bubble { background:var(--green-bg); border-bottom-right-radius:4px; }
+    .msg .bubble .who { font-size:.75rem; font-weight:900; opacity:.7; }
+    .msg .bubble .txt { font-size:1.1rem; font-weight:800; direction:ltr; text-align:left; }
+    .msg .bubble .ar { font-size:.88rem; color:var(--slate-500); font-weight:700; direction:rtl; text-align:right; margin-top:4px; display:none; }
+    .convo-box.show-ar .bubble .ar { display:block; }
+    .msg .bubble .txt mark { background:var(--yellow-bg); color:var(--yellow-dark); border-radius:6px; padding:0 4px; }
+    .msg .bubble.fix { outline:3px dashed var(--yellow-main); }
+    .convo-tools { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; }
   </style>
 </head>
 <body>
@@ -1319,6 +1348,7 @@
       <button class="nav-pill active" data-target="welcome" onclick="goToScreen('welcome')">🏠 البداية</button>
       <button class="nav-pill" data-target="lesson" onclick="goToScreen('lesson')">📚 الشرح</button>
       <button class="nav-pill" data-target="pictures" onclick="goToScreen('pictures')">🖼️ صور وكلمات</button>
+      <button class="nav-pill" data-target="convo" onclick="goToScreen('convo')">💬 حوار</button>
       <button class="nav-pill" data-target="act1" onclick="goToScreen('act1')">🎯 النشاط 1</button>
       <button class="nav-pill" data-target="act2" onclick="goToScreen('act2')">🔍 النشاط 2</button>
       <button class="nav-pill" data-target="act3" onclick="goToScreen('act3')">🖼️ النشاط 3</button>
@@ -1604,6 +1634,40 @@
       <button class="btn-primary btn-green" onclick="goToScreen('act1')">
         جاهز للتحدي! ابدأ النشاط الأول 🎯
       </button>
+    </div>
+  </section>
+
+
+  <!-- SECTION: CONVERSATION -->
+  <section id="screen-convo" class="screen">
+    <div class="section-header">
+      <span class="section-tag">قسم الحوار • في المقهى</span>
+      <h2 class="section-title">حوار في المقهى (<span class="en">At the Café</span>) ☕</h2>
+      <p class="section-desc">تعرّف على الشخصيتين والكلمات الجديدة، ثم اضغط على أي جملة لتسمعها 🔊</p>
+    </div>
+
+    <div class="convo-cast">
+      <div class="cast-card"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fce7f3"/><path d="M20 100 Q50 62 80 100Z" fill="#db2777"/><path d="M22 56 Q18 14 50 14 Q82 14 78 56 Q80 80 50 84 Q20 80 22 56Z" fill="#be185d"/><ellipse cx="50" cy="49" rx="21" ry="23" fill="#f5c9a0"/><path d="M24 52 Q22 18 50 18 Q78 18 76 52 L76 70 L68 70 L68 50 L32 50 L32 70 L24 70Z" fill="#be185d" opacity=".0"/><circle cx="41" cy="48" r="3" fill="#1e293b"/><circle cx="59" cy="48" r="3" fill="#1e293b"/><path d="M40 58 Q50 67 60 58" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="56" r="4" fill="#fda4af" opacity=".6"/><circle cx="65" cy="56" r="4" fill="#fda4af" opacity=".6"/></svg><div class="cast-name en">Noor</div><div class="cast-role">نور • موظفة المقهى</div></div>
+      <div class="cast-card"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#dcfce7"/><path d="M22 50 Q20 14 50 14 Q80 14 78 50 L80 82 Q74 90 68 82 L68 50 L32 50 L32 82 Q26 90 20 82Z" fill="#78350f"/><path d="M62 18 Q80 8 84 26 Q72 24 62 18Z" fill="#78350f"/><path d="M20 100 Q50 62 80 100Z" fill="#16a34a"/><circle cx="50" cy="48" r="24" fill="#e8b98a"/><path d="M26 46 Q28 22 50 22 Q72 22 74 46 Q60 34 50 34 Q38 34 26 46Z" fill="#78350f"/><circle cx="76" cy="22" r="6" fill="#f472b6"/><circle cx="41" cy="48" r="3" fill="#1e293b"/><circle cx="59" cy="48" r="3" fill="#1e293b"/><path d="M40 58 Q50 67 60 58" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="56" r="4" fill="#fda4af" opacity=".6"/><circle cx="65" cy="56" r="4" fill="#fda4af" opacity=".6"/></svg><div class="cast-name en">Sara</div><div class="cast-role">سارة • زبونة</div></div>
+    </div>
+
+    <div class="convo-vocab">
+      <div class="cv-card" onclick="speak('a sandwich')"><svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 40 Q14 14 60 14 Q106 14 106 40Z" fill="#d97706"/><circle cx="40" cy="26" r="2" fill="#fde68a"/><circle cx="62" cy="22" r="2" fill="#fde68a"/><circle cx="82" cy="28" r="2" fill="#fde68a"/><path d="M10 42 Q22 34 34 42 Q46 34 58 42 Q70 34 82 42 Q94 34 110 42 L110 48 L10 48Z" fill="#4ade80"/><rect x="14" y="48" width="92" height="8" rx="3" fill="#ef4444"/><rect x="12" y="56" width="96" height="7" rx="3" fill="#fde047"/><path d="M14 63 H106 Q104 80 60 80 Q16 80 14 63Z" fill="#d97706"/></svg><div class="cv-en en"><span class="en">a</span> sandwich</div><div class="cv-ar">ساندويتش</div></div>
+      <div class="cv-card" onclick="speak('an apple')"><svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 24 Q30 12 24 44 Q22 80 50 82 Q60 78 70 82 Q98 80 96 44 Q90 12 60 24Z" fill="#ef4444"/><path d="M60 24 Q60 12 66 6" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M66 12 Q82 4 88 16 Q74 22 66 12Z" fill="#22c55e"/><path d="M34 40 Q36 30 44 28" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></svg><div class="cv-en en"><span class="en">an</span> apple</div><div class="cv-ar">تفاحة</div></div>
+      <div class="cv-card" onclick="speak('an orange juice')"><svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M38 18 H82 L76 80 Q60 86 44 80Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/><path d="M41 36 H79 L75 78 Q60 83 45 78Z" fill="#fb923c"/><path d="M70 4 L64 36" stroke="#db2777" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="30" r="16" fill="#fb923c"/><circle cx="92" cy="30" r="11" fill="#fdba74"/><path d="M92 19 V41 M81 30 H103 M84 22 L100 38 M100 22 L84 38" stroke="#fff" stroke-width="1.5"/><g fill="#7dd3fc" opacity=".9"><rect x="46" y="44" width="9" height="9" rx="2"/><rect x="58" y="56" width="9" height="9" rx="2"/></g></svg><div class="cv-en en"><span class="en">an</span> orange juice</div><div class="cv-ar">عصير برتقال</div></div>
+    </div>
+
+    <div class="convo-box" id="convo-box">
+      <div class="convo-scene"><svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="180" fill="#e0f2fe"/><rect y="140" width="400" height="40" fill="#fde68a"/><path d="M60 20 H340 L360 56 H40Z" fill="#ef4444"/><path d="M40 56 H360 V64 Q340 74 320 64 Q300 74 280 64 Q260 74 240 64 Q220 74 200 64 Q180 74 160 64 Q140 74 120 64 Q100 74 80 64 Q60 74 40 64Z" fill="#fff"/><rect x="150" y="26" width="100" height="22" rx="6" fill="#fff"/><text x="200" y="43" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#b91c1c">CAFÉ ☕</text><rect x="30" y="90" width="340" height="14" rx="5" fill="#92400e"/><rect x="40" y="104" width="320" height="38" fill="#b45309"/><g transform="translate(70 62) scale(.4)"><path d="M14 40 Q14 14 60 14 Q106 14 106 40Z" fill="#d97706"/><circle cx="40" cy="26" r="2" fill="#fde68a"/><circle cx="62" cy="22" r="2" fill="#fde68a"/><circle cx="82" cy="28" r="2" fill="#fde68a"/><path d="M10 42 Q22 34 34 42 Q46 34 58 42 Q70 34 82 42 Q94 34 110 42 L110 48 L10 48Z" fill="#4ade80"/><rect x="14" y="48" width="92" height="8" rx="3" fill="#ef4444"/><rect x="12" y="56" width="96" height="7" rx="3" fill="#fde047"/><path d="M14 63 H106 Q104 80 60 80 Q16 80 14 63Z" fill="#d97706"/></g><g transform="translate(160 62) scale(.4)"><path d="M60 24 Q30 12 24 44 Q22 80 50 82 Q60 78 70 82 Q98 80 96 44 Q90 12 60 24Z" fill="#ef4444"/><path d="M60 24 Q60 12 66 6" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M66 12 Q82 4 88 16 Q74 22 66 12Z" fill="#22c55e"/><path d="M34 40 Q36 30 44 28" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></g><g transform="translate(250 62) scale(.4)"><path d="M38 18 H82 L76 80 Q60 86 44 80Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/><path d="M41 36 H79 L75 78 Q60 83 45 78Z" fill="#fb923c"/><path d="M70 4 L64 36" stroke="#db2777" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="30" r="16" fill="#fb923c"/><circle cx="92" cy="30" r="11" fill="#fdba74"/><path d="M92 19 V41 M81 30 H103 M84 22 L100 38 M100 22 L84 38" stroke="#fff" stroke-width="1.5"/><g fill="#7dd3fc" opacity=".9"><rect x="46" y="44" width="9" height="9" rx="2"/><rect x="58" y="56" width="9" height="9" rx="2"/></g></g></svg></div>
+      <div class="convo-tools">
+        <button class="pic-toggle-btn" onclick="document.getElementById('convo-box').classList.toggle('show-ar')">🌐 إظهار / إخفاء الترجمة</button>
+        <button class="pic-toggle-btn" onclick="playConvo()">▶️ استمع للحوار كاملاً</button>
+      </div>
+      <div id="convo-lines"></div>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="btn-primary btn-green" onclick="goToScreen('act1')">ابدأ النشاط الأول 🎯</button>
     </div>
   </section>
 
@@ -2697,6 +2761,63 @@
   renderAct2();
   renderAct3();
   updateHUD();
+
+  // ==========================================
+  // CONVERSATION: AT THE CAFÉ
+  // ==========================================
+  const convoData = [
+    ['noor', 'Hello! Welcome to our café. How are you today?', 'مرحباً! أهلاً بك في مقهانا. كيف حالك اليوم؟'],
+    ['sara', "I'm good, thank you.", 'أنا بخير، شكراً لك.'],
+    ['noor', "That's great! Are you hungry?", 'رائع! هل أنتِ جائعة؟'],
+    ['sara', 'Yes!', 'نعم!'],
+    ['noor', 'Wonderful! We have <mark>a</mark> sandwich, <mark>an</mark> apple, and <mark>an</mark> orange juice. What would you like?', 'رائع! لدينا ساندويتش وتفاحة وعصير برتقال. ماذا تودين؟'],
+    ['sara', 'I want sandwich.', 'أريد ساندويتش. (خطأ: ينقصها a)', true],
+    ['noor', 'Good choice! Just a little correction: "I\'d like <mark>a</mark> sandwich." Can you try?', 'اختيار جيد! تصحيح بسيط: "I\'d like a sandwich". هل تحاولين؟'],
+    ['sara', "I'd like <mark>a</mark> sandwich.", 'أودّ ساندويتش.'],
+    ['noor', 'Perfect! Would you like <mark>an</mark> apple or <mark>an</mark> orange juice?', 'ممتاز! هل تودين تفاحة أم عصير برتقال؟'],
+    ['sara', '<mark>An</mark> orange juice.', 'عصير برتقال.'],
+    ['noor', "Great! Here's your sandwich and your orange juice. Enjoy!", 'رائع! تفضلي الساندويتش وعصير البرتقال. بالهناء!'],
+    ['noor', "How's the sandwich?", 'كيف الساندويتش؟'],
+    ['sara', "It's good!", 'إنه لذيذ!'],
+    ['noor', "I'm happy you like it! Is <mark>the</mark> juice cold?", 'يسعدني أنه أعجبك! هل العصير بارد؟'],
+    ['sara', 'Yes, <mark>the</mark> juice is cold.', 'نعم، العصير بارد.'],
+    ['noor', 'Excellent! You used "the" perfectly!', 'ممتاز! استخدمتِ "the" بشكل مثالي!']
+  ];
+  const convoAvatars = {
+    noor: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fce7f3"/><path d="M20 100 Q50 62 80 100Z" fill="#db2777"/><path d="M22 56 Q18 14 50 14 Q82 14 78 56 Q80 80 50 84 Q20 80 22 56Z" fill="#be185d"/><ellipse cx="50" cy="49" rx="21" ry="23" fill="#f5c9a0"/><path d="M24 52 Q22 18 50 18 Q78 18 76 52 L76 70 L68 70 L68 50 L32 50 L32 70 L24 70Z" fill="#be185d" opacity=".0"/><circle cx="41" cy="48" r="3" fill="#1e293b"/><circle cx="59" cy="48" r="3" fill="#1e293b"/><path d="M40 58 Q50 67 60 58" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="56" r="4" fill="#fda4af" opacity=".6"/><circle cx="65" cy="56" r="4" fill="#fda4af" opacity=".6"/></svg>`,
+    sara: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#dcfce7"/><path d="M22 50 Q20 14 50 14 Q80 14 78 50 L80 82 Q74 90 68 82 L68 50 L32 50 L32 82 Q26 90 20 82Z" fill="#78350f"/><path d="M62 18 Q80 8 84 26 Q72 24 62 18Z" fill="#78350f"/><path d="M20 100 Q50 62 80 100Z" fill="#16a34a"/><circle cx="50" cy="48" r="24" fill="#e8b98a"/><path d="M26 46 Q28 22 50 22 Q72 22 74 46 Q60 34 50 34 Q38 34 26 46Z" fill="#78350f"/><circle cx="76" cy="22" r="6" fill="#f472b6"/><circle cx="41" cy="48" r="3" fill="#1e293b"/><circle cx="59" cy="48" r="3" fill="#1e293b"/><path d="M40 58 Q50 67 60 58" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="56" r="4" fill="#fda4af" opacity=".6"/><circle cx="65" cy="56" r="4" fill="#fda4af" opacity=".6"/></svg>`
+  };
+
+  function convoPlain(html) { return html.replace(/<[^>]+>/g, ''); }
+
+  function renderConvo() {
+    const box = document.getElementById('convo-lines');
+    if (!box) return;
+    box.innerHTML = convoData.map((l, i) => `
+      <div class="msg ${l[0]}">
+        <div class="avatar">${convoAvatars[l[0]]}</div>
+        <div class="bubble ${l[3] ? 'fix' : ''}" onclick="speak(convoPlain(convoData[${i}][1]))">
+          <div class="who en">${l[0] === 'noor' ? 'Noor' : 'Sara'} 🔊</div>
+          <div class="txt en">${l[1]}</div>
+          <div class="ar">${l[2]}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  let convoTimer = null;
+  function playConvo() {
+    if (!('speechSynthesis' in window)) return;
+    if (!state.voiceEnabled) toggleVoice();
+    window.speechSynthesis.cancel();
+    convoData.forEach(l => {
+      const u = new SpeechSynthesisUtterance(convoPlain(l[1]));
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      u.pitch = l[0] === 'noor' ? 1.15 : 1.0;
+      window.speechSynthesis.speak(u);
+    });
+  }
+  renderConvo();
 </script>
 </body>
 </html>
