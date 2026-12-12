@@ -1150,12 +1150,6 @@
       border-bottom-color: var(--blue-main);
     }
 
-    .pic-blank.is-filled {
-      border-bottom: 3px solid var(--blue-main);
-      background: #f1f5f9;
-      color: var(--slate-900);
-    }
-
     .pic-toggle-btn {
       border: 2px solid var(--yellow-main);
       background: var(--yellow-bg);
@@ -2615,13 +2609,12 @@
   let picArticlesHidden = true;
   let currentPicFilter = 'all';
   const flippedPicWords = new Set();
-  const filledPicArticles = new Map();
-  const picArticleCycle = ['', 'A', 'An', 'The'];
+  const revealedBlankWords = new Set();
 
   function togglePicArticles() {
     picArticlesHidden = !picArticlesHidden;
     if (picArticlesHidden) {
-      filledPicArticles.clear();
+      revealedBlankWords.clear();
     }
     const btn = document.getElementById('pic-toggle-btn');
     if (btn) {
@@ -2630,18 +2623,10 @@
     renderPictures(currentPicFilter);
   }
 
-  function cyclePicBlank(blankEl, word) {
-    const current = filledPicArticles.get(word) || '';
-    const next = picArticleCycle[(picArticleCycle.indexOf(current) + 1) % picArticleCycle.length];
-    if (next) {
-      filledPicArticles.set(word, next);
-      blankEl.textContent = next;
-      blankEl.classList.add('is-filled');
-    } else {
-      filledPicArticles.delete(word);
-      blankEl.textContent = '';
-      blankEl.classList.remove('is-filled');
-    }
+  function revealPicBlank(word, phrase) {
+    revealedBlankWords.add(word);
+    speak(phrase);
+    renderPictures(currentPicFilter);
   }
 
   function handlePicCardClick(cardEl, word, example) {
@@ -2673,14 +2658,16 @@
 
     grid.innerHTML = items.map(item => {
       const label = artLabels[item.article];
+      const phrase = `${label} ${item.word}`;
       const safeWord = item.word.replace(/'/g, "\\'");
+      const safePhrase = phrase.replace(/'/g, "\\'");
       const safeExample = item.example.replace(/'/g, "\\'");
       const isFlipped = flippedPicWords.has(item.word);
-      const frontClass = picArticlesHidden ? 'is-hidden-article' : `type-${item.article}`;
-      const filledVal = filledPicArticles.get(item.word) || '';
-      const articleHtml = picArticlesHidden
-        ? `<span class="pic-blank ${filledVal ? 'is-filled' : ''}" role="button" tabindex="0" aria-label="fill article" onclick="event.stopPropagation();cyclePicBlank(this, '${safeWord}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();cyclePicBlank(this, '${safeWord}');}">${filledVal}</span>`
-        : `<span class="${hlClasses[item.article]}">${label}</span> `;
+      const showFrontArticle = !picArticlesHidden || revealedBlankWords.has(item.word);
+      const frontClass = showFrontArticle ? `type-${item.article}` : 'is-hidden-article';
+      const articleHtml = showFrontArticle
+        ? `<span class="${hlClasses[item.article]}">${label}</span> `
+        : `<span class="pic-blank" role="button" tabindex="0" aria-label="reveal article" onclick="event.stopPropagation();revealPicBlank('${safeWord}', '${safePhrase}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();revealPicBlank('${safeWord}', '${safePhrase}');}"></span>`;
       const highlightedExample = highlightArticles(item.example);
       return `
         <div class="pic-vocab-card ${isFlipped ? 'is-flipped' : ''}" onclick="handlePicCardClick(this, '${safeWord}', '${safeExample}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePicCardClick(this, '${safeWord}', '${safeExample}');}">
